@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/fit-guide/2026-12-07-03.jpg",
+      "theme": "vanguard-outdoors",
+      "pageType": "fit-guide",
+      "prompt": "[page:fit-guide] A desktop fit guide page for this rv outdoor gear brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:28:44.318Z",
+      "flowMediaId": "30a86c06-66af-4e11-ab78-5d07a8672b99",
+      "contentHash": "73e41439a3b5f7789941949a7698a8850b6b9587b587cacaa81cf54683059996"
+    },
+    {
       "path": "mockups/terra-forma/fit-guide/2026-12-07-01.jpg",
       "theme": "terra-forma",
       "pageType": "fit-guide",
