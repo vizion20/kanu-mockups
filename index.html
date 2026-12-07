@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kanu Goods mockups</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Kanu Goods</p>
+          <h1>Mockup review</h1>
+          <p class="subtitle">Newest favorites from Google Flow.</p>
+        </div>
+        <div class="top-actions">
+          <button id="hearted" class="icon-btn" type="button" aria-pressed="false">Hearted (0)</button>
+          <button id="copy" class="icon-btn" type="button">Copy shortlist</button>
+        </div>
+      </header>
+
+      <div class="theme-tabs" role="tablist" aria-label="Theme">
+        <button class="seg-btn active" type="button" role="tab" data-theme="terraforma" aria-selected="true">Terraforma</button>
+        <button class="seg-btn" type="button" role="tab" data-theme="theme-2" aria-selected="false">Theme 2</button>
+        <button class="seg-btn" type="button" role="tab" data-theme="james" aria-selected="false">James</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="mood-pills" role="group" aria-label="Page type">
+          <button class="mood-pill active" type="button" data-type="all">All</button>
+          <button class="mood-pill" type="button" data-type="homepage">Homepage</button>
+          <button class="mood-pill" type="button" data-type="product">Product</button>
+          <button class="mood-pill" type="button" data-type="catalog">Catalog</button>
+          <button class="mood-pill" type="button" data-type="untagged">Untagged</button>
+        </div>
+        <p id="count" class="count-note">Loading mockups…</p>
+      </div>
+
+      <p id="status" class="status" hidden></p>
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <div class="lb-bar">
+        <p id="lb-title" class="lb-title"></p>
+        <div class="lb-controls">
+          <button id="lb-heart" class="lb-btn" type="button">Heart</button>
+          <button id="lb-prev" class="lb-btn" type="button">Prev</button>
+          <button id="lb-next" class="lb-btn" type="button">Next</button>
+          <button id="lb-close" class="lb-btn" type="button">Close</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" alt="" />
+        <p id="lb-prompt" class="lb-prompt"></p>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

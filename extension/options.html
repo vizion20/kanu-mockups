@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kanu Flow favorites</title>
+    <style>
+      body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #f6f6f3; color: #16181a; }
+      main { max-width: 480px; margin: 32px auto; padding: 24px; background: #fff; border: 1px solid #e2e4e0; border-radius: 16px; }
+      h1 { font-size: 28px; margin: 0; }
+      p { color: #61676f; }
+      label { display: block; margin-top: 16px; font-size: 14px; font-weight: 600; }
+      input { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid #e2e4e0; border-radius: 10px; font: inherit; }
+      button { margin-top: 18px; padding: 10px 14px; border: 0; border-radius: 10px; background: #16181a; color: #fff; font: inherit; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kanu Goods</h1>
+      <p>Favoriting a mockup in a Kanu project on Google Flow saves it to the gallery repo.</p>
+      <label>
+        GitHub token
+        <input id="token" type="password" autocomplete="off" />
+      </label>
+      <label>
+        Repository
+        <input id="repo" type="text" value="vizion20/kanu-mockups" />
+      </label>
+      <button id="save" type="button">Save</button>
+      <p id="status"></p>
+      <p id="queue"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

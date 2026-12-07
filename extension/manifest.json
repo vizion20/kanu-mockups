@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Kanu Goods Flow favorites",
+  "version": "1.0.0",
+  "description": "Saves favorited Google Flow mockups into the Kanu Goods gallery repo.",
+  "permissions": ["storage", "alarms", "unlimitedStorage"],
+  "host_permissions": [
+    "https://labs.google/*",
+    "https://flow.google.com/*",
+    "https://api.github.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Kanu Flow favorites"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://labs.google/*", "https://flow.google.com/*"],
+      "js": ["config.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

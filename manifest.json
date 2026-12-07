@@ -1,0 +1,84 @@
+{
+  "mockups": [
+    {
+      "path": "mockups/james/untagged/2026-12-06-02.png",
+      "theme": "james",
+      "pageType": "untagged",
+      "prompt": "SAMPLE — Untagged James frame. A story page the keyword tagger would not file. Delete this placeholder.",
+      "flowProject": "Kanu – James",
+      "favoritedAt": "2026-12-06T18:30:00.000Z",
+      "flowMediaId": "sample-james-untagged-2026-12-06-02",
+      "contentHash": "b043ae1288cad74e9e71871cdb7b2d3c8d7009615ea7dd00cfca5c451802645e"
+    },
+    {
+      "path": "mockups/james/homepage/2026-12-06-01.png",
+      "theme": "james",
+      "pageType": "homepage",
+      "prompt": "SAMPLE — James homepage. Big serif headline and a journal crop. Delete this placeholder.",
+      "flowProject": "Kanu – James",
+      "favoritedAt": "2026-12-06T15:00:00.000Z",
+      "flowMediaId": "sample-james-homepage-2026-12-06-01",
+      "contentHash": "fe590e0709ad41b39e2aa2412eb5c837564afa3ba8497bf31800201e2e1a476f"
+    },
+    {
+      "path": "mockups/james/product/2026-12-05-01.png",
+      "theme": "james",
+      "pageType": "product",
+      "prompt": "SAMPLE — James product page. Large photo and a short buy column. Delete this placeholder.",
+      "flowProject": "Kanu – James",
+      "favoritedAt": "2026-12-05T16:00:00.000Z",
+      "flowMediaId": "sample-james-product-2026-12-05-01",
+      "contentHash": "41a52da7be1eccd6227ce1d26e54fbcfa852acc85c90e94a8d26fee2e186b69d"
+    },
+    {
+      "path": "mockups/theme-2/catalog/2026-12-04-01.png",
+      "theme": "theme-2",
+      "pageType": "catalog",
+      "prompt": "SAMPLE — Theme 2 catalog. Four-up grid and lots of space. Delete this placeholder.",
+      "flowProject": "Kanu – Theme 2",
+      "favoritedAt": "2026-12-04T16:00:00.000Z",
+      "flowMediaId": "sample-theme-2-catalog-2026-12-04-01",
+      "contentHash": "4ab6bc208ed9a6ac67a448f553086245b05430f16ec58c14f81279ca84e32bd1"
+    },
+    {
+      "path": "mockups/terraforma/product/2026-12-03-01.png",
+      "theme": "terraforma",
+      "pageType": "product",
+      "prompt": "SAMPLE — Terraforma product page. Gallery and a buy box. Delete this placeholder.",
+      "flowProject": "Kanu – Terraforma",
+      "favoritedAt": "2026-12-03T16:00:00.000Z",
+      "flowMediaId": "sample-terraforma-product-2026-12-03-01",
+      "contentHash": "16711f78978a79310546c5a2d66108cc9a5a19d801fb3467a9ec2856b9e838fe"
+    },
+    {
+      "path": "mockups/theme-2/homepage/2026-12-01-01.png",
+      "theme": "theme-2",
+      "pageType": "homepage",
+      "prompt": "SAMPLE — Theme 2 homepage. Cooler layout, wide landscape. Delete this placeholder.",
+      "flowProject": "Kanu – Theme 2",
+      "favoritedAt": "2026-12-01T16:00:00.000Z",
+      "flowMediaId": "sample-theme-2-homepage-2026-12-01-01",
+      "contentHash": "79856de41b4833b5fb061b0a4d767a6636c425e808fe927a9b18ef422fcf5242"
+    },
+    {
+      "path": "mockups/terraforma/catalog/2026-11-28-01.png",
+      "theme": "terraforma",
+      "pageType": "catalog",
+      "prompt": "SAMPLE — Terraforma catalog. A quiet product grid. Delete this placeholder.",
+      "flowProject": "Kanu – Terraforma",
+      "favoritedAt": "2026-11-28T16:00:00.000Z",
+      "flowMediaId": "sample-terraforma-catalog-2026-11-28-01",
+      "contentHash": "94441c8ce75cd5626e8a4de4414260c64f6bd68eb60477ccdc37bda7e7bf3fbf"
+    },
+    {
+      "path": "mockups/terraforma/homepage/2026-11-18-01.png",
+      "theme": "terraforma",
+      "pageType": "homepage",
+      "prompt": "SAMPLE — Terraforma homepage. Warm hero, three category tiles. Delete this placeholder.",
+      "flowProject": "Kanu – Terraforma",
+      "favoritedAt": "2026-11-18T16:00:00.000Z",
+      "flowMediaId": "sample-terraforma-homepage-2026-11-18-01",
+      "contentHash": "b2a274af4e49c93be7a2d78ef59f9e2e090d1a43d41d85a284e4c6edb8341b76"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Kanu Goods mockup gallery
+
+A public page of website mockups Chris favorites in Google Flow. GitHub Pages serves this folder as-is. There is no build step and no accounts on the site.
+
+Hearts you click in the gallery stay in this browser only. **Copy shortlist** copies the hearted mockups (theme, page type, filename, and link) so you can paste them into a note or Slack.
+
+## Turn on GitHub Pages
+
+The site belongs on the `main` branch of the public repo `vizion20/kanu-mockups`.
+
+1. Open the repo on GitHub.
+2. Go to **Settings**, then **Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Set the branch to **main** and the folder to **/ (root)**.
+5. Save. After a minute or two, open `https://vizion20.github.io/kanu-mockups/`.
+
+Reload the page to see a mockup the extension just saved. GitHub can take a moment to show the new file.
+
+## Install the Flow extension
+
+This is what copies a favorite from Google Flow into the repo.
+
+1. On your Mac, open Chrome and go to `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked**.
+4. Choose the `extension` folder inside this project.
+5. Open **Details**, then **Extension options**.
+6. Paste a GitHub token. Leave the repository as `vizion20/kanu-mockups` unless it already says that.
+7. Click **Save**.
+
+The token is a fine-grained personal access token from GitHub. Limit it to `vizion20/kanu-mockups`, and set **Contents** to **Read and write**. It stays in Chrome on this computer. It is not stored in the website.
+
+Then open a Flow project whose name starts with **Kanu**:
+
+- `Kanu – Terraforma`
+- `Kanu – Theme 2`
+- `Kanu – James`
+
+A heart in any other project is ignored. A small note appears when a Kanu favorite is saved, or when something goes wrong. If the upload fails, the extension keeps it and tries again.
+
+The page type comes from the prompt: homepage, then catalog, then product. Anything else is filed as untagged.
+
+## Look around on your computer
+
+From this folder:
+
+```bash
+python3 -m http.server 47231
+```
+
+Open `http://127.0.0.1:47231`. Opening `index.html` as a file will not load the list.
+
+## Files the extension writes
+
+```text
+mockups/<theme>/<page-type>/<YYYY-MM-DD>-<NN>.<ext>
+mockups/<theme>/<page-type>/<YYYY-MM-DD>-<NN>.json
+manifest.json
+```
+
+`theme` is `terraforma`, `theme-2`, or `james`. `page-type` is `homepage`, `product`, `catalog`, or `untagged`. The date is UTC. `NN` starts at `01` for that day. The same Flow image is not added twice.
+
+`manifest.json` is the list the page reads. If you add or delete pictures by hand, rebuild it:
+
+```bash
+node scripts/rebuild-manifest.js
+```
+
+Pictures whose prompt starts with **SAMPLE**, and the word SAMPLE on the picture, are placeholders. Delete the `.png` and the matching `.json`, then run that command.
+
+## If a Flow favorite is missed
+
+The signed-in Flow screen could not be checked from here. The extension looks for a control whose label contains “favorite”. Those selectors live in `extension/config.js`. If Flow changes and a click does nothing, that is the file to edit.
