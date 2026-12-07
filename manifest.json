@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/fit-guide/2026-12-07-01.jpg",
+      "theme": "vertice",
+      "pageType": "fit-guide",
+      "prompt": "[page:fit-guide] A desktop fit guide page for this rv outdoor gear brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:24:57.662Z",
+      "flowMediaId": "9194bb4c-f2f6-4cfe-a762-262c5310484d",
+      "contentHash": "e5a787325deaea5562abe9e192538a3a11e5ea02f617987d6354f50b170a3c2d"
+    },
+    {
       "path": "mockups/vertice/about/2026-12-07-07.jpg",
       "theme": "vertice",
       "pageType": "about",
