@@ -1,52 +1,47 @@
 const config = globalThis.KANU_FLOW;
+const projectApi = globalThis.KANU_PROJECT;
 const recent = new Map();
-let armedUntil = 0;
+const LOG = "[Kanu]";
 
-function toast(message, ok) {
-  let el = document.getElementById("kanu-flow-toast");
-  if (!el) {
-    el = document.createElement("div");
-    el.id = "kanu-flow-toast";
-    el.style.cssText =
-      "position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:300px;padding:12px 14px;border-radius:12px;font:14px/1.4 sans-serif;color:#fffaf4;box-shadow:0 8px 24px rgba(0,0,0,.18)";
-    document.documentElement.appendChild(el);
+function log(...args) {
+  console.log(LOG, ...args);
+}
+
+function toast(message, kind = "info") {
+  log(message);
+  let host = document.getElementById("kanu-flow-toast-host");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "kanu-flow-toast-host";
+    host.style.cssText =
+      "position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;pointer-events:none;";
+    const shadow = host.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = `
+      .toast {
+        padding: 12px 14px;
+        border-radius: 12px;
+        font: 14px/1.4 system-ui, sans-serif;
+        color: #fffaf4;
+        box-shadow: 0 8px 24px rgba(0,0,0,.28);
+      }
+      .ok { background: #1f5a38; }
+      .error { background: #8a3d1d; }
+      .info { background: #1b3348; }
+      .skip { background: #6a4a12; }
+    `;
+    const el = document.createElement("div");
+    el.className = "toast info";
+    shadow.append(style, el);
+    document.documentElement.appendChild(host);
   }
-  el.style.background = ok ? "#1f5a38" : "#8a3d1d";
+  const el = host.shadowRoot.querySelector(".toast");
+  el.className = `toast ${kind}`;
   el.textContent = message;
-  clearTimeout(el._timer);
-  el._timer = setTimeout(() => el.remove(), 4200);
-}
-
-function favoriteControl(target) {
-  const element = target instanceof Element ? target : target?.parentElement;
-  if (!element) return null;
-  return element.closest(config.favoriteSelectors.join(","));
-}
-
-function favoriteOn(element) {
-  if (!element) return null;
-  const pressed = (element.getAttribute("aria-pressed") || "").toLowerCase();
-  const checked = (element.getAttribute("aria-checked") || "").toLowerCase();
-  const dataState = (element.getAttribute("data-state") || "").toLowerCase();
-  const label = `${element.getAttribute("aria-label") || ""} ${element.getAttribute("title") || ""}`.toLowerCase();
-  if (pressed === "true" || checked === "true") return true;
-  if (pressed === "false" || checked === "false") return false;
-  if (dataState === "on" || dataState === "active" || dataState === "selected") return true;
-  if (/unfavorite|remove from favorite|favourited|favorited/.test(label)) return true;
-  if (/favorite|favourite/.test(label)) return false;
-  return null;
-}
-
-function findTile(control) {
-  let node = control.parentElement;
-  let best = null;
-  while (node && node !== document.body) {
-    const count = node.querySelectorAll("img").length;
-    if (count >= 1 && count <= 4) best = node;
-    if (count > 4) break;
-    node = node.parentElement;
-  }
-  return best;
+  clearTimeout(host._timer);
+  host._timer = setTimeout(() => {
+    host.remove();
+  }, 4800);
 }
 
 function textOf(element) {
@@ -55,52 +50,61 @@ function textOf(element) {
   return (value || "").replace(/\s+/g, " ").trim().slice(0, 8000);
 }
 
+function favoriteButton(target) {
+  const element = target instanceof Element ? target : target?.parentElement;
+  if (!element?.closest) return null;
+  const button = element.closest(config.favoriteButtonSelector);
+  if (!button) return null;
+  const label = button.getAttribute("aria-label") || "";
+  if (config.isUnfavoriteLabel(label)) return null;
+  if (!config.isFavoriteLabel(label)) return null;
+  return button;
+}
+
 function readPrompt(tile) {
-  for (const selector of config.promptSelectors) {
-    const text = textOf(tile?.querySelector(selector));
-    if (text) return text;
-  }
-  for (const selector of config.promptSelectors) {
-    const text = textOf(document.querySelector(selector));
-    if (text) return text;
-  }
-  return "";
+  const full = textOf(document.querySelector(config.promptTextSelector));
+  if (full) return full;
+
+  const tilePrompt =
+    tile?.closest?.("flow-grid-tile-container")?.getAttribute("aria-label") ||
+    tile?.getAttribute?.("aria-label") ||
+    "";
+  if (tilePrompt.trim()) return tilePrompt.trim().slice(0, 8000);
+
+  const film = document.querySelector(config.filmstripPromptSelector);
+  const filmLabel = film?.getAttribute("aria-label") || textOf(film);
+  if (filmLabel) return filmLabel.slice(0, 8000);
+
+  const heading = document.querySelector(config.headerTitleSelector);
+  const headingLabel = heading?.getAttribute("aria-label") || textOf(heading);
+  return (headingLabel || "").slice(0, 8000);
 }
 
 function readProject() {
-  for (const selector of config.projectSelectors) {
-    const text = textOf(document.querySelector(selector));
-    if (text && text.length < 120 && !/^google flow$/i.test(text)) return text;
-  }
-  return document.title.replace(/\s*[-|–—]\s*(Google\s+)?Flow.*$/i, "").trim();
+  return projectApi.projectNameFromTitle(document.title);
 }
 
-function largestSrc(img) {
-  let best = { url: img.currentSrc || img.src || "", width: 0 };
-  for (const part of (img.getAttribute("srcset") || "").split(",")) {
-    const [url, descriptor] = part.trim().split(/\s+/);
-    const width = descriptor?.endsWith("w") ? Number.parseInt(descriptor, 10) : 0;
-    if (url && width >= best.width) best = { url, width };
-  }
-  return config.fullResUrl(best.url);
+function mediaIdFrom(img, fallback) {
+  const fromImg = img?.getAttribute?.(config.mediaIdAttribute) || "";
+  if (fromImg) return fromImg.slice(0, 300);
+  return (fallback || "").slice(0, 300);
 }
 
-function mediaId(tile, imageUrl) {
-  const page = new URL(location.href);
-  for (const key of config.mediaIdParams) {
-    const value = page.searchParams.get(key);
-    if (value) return value.slice(0, 300);
+function resolveMedia(button) {
+  const tile = button.closest(config.tileSelectors);
+  if (tile) {
+    const img = tile.querySelector(config.tileImageSelector) || tile.querySelector("img");
+    const url = img?.currentSrc || img?.src || "";
+    const id = mediaIdFrom(img, "");
+    return { tile, img, url, id, source: "grid" };
   }
-  for (const name of config.mediaIdAttributes) {
-    const value = tile?.getAttribute(name);
-    if (value) return value.slice(0, 300);
-  }
-  try {
-    const segment = new URL(imageUrl, location.href).pathname.split("/").filter(Boolean).pop() || "";
-    return segment.replace(/\.[a-z0-9]+$/i, "").slice(0, 300);
-  } catch {
-    return "";
-  }
+
+  const detailImg = document.querySelector(config.detailImageSelector);
+  const clickable = document.querySelector(config.detailClickableSelector);
+  const img = detailImg || clickable;
+  const url = detailImg?.currentSrc || detailImg?.src || clickable?.currentSrc || clickable?.src || "";
+  const id = mediaIdFrom(clickable, config.editIdFromUrl(location.href));
+  return { tile: null, img, url, id, source: "detail" };
 }
 
 function toBase64(buffer) {
@@ -113,94 +117,110 @@ function toBase64(buffer) {
 }
 
 async function bytesFrom(url) {
-  if (url.startsWith("blob:") || url.startsWith("data:")) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("download failed");
-    return { buffer: await response.arrayBuffer(), mime: response.headers.get("content-type") || "" };
-  }
-  const fromBackground = await chrome.runtime.sendMessage({ type: "kanu:fetch-image", url });
-  if (!fromBackground?.ok) throw new Error(fromBackground?.error || "download failed");
-  const binary = atob(fromBackground.base64);
-  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-  return { buffer: bytes.buffer, mime: fromBackground.mime || "" };
+  if (!url) throw new Error("missing image url");
+  log("fetching image with credentials", url.slice(0, 120));
+  const response = await fetch(url, { credentials: "include" });
+  if (!response.ok) throw new Error(`download failed (${response.status})`);
+  return {
+    buffer: await response.arrayBuffer(),
+    mime: response.headers.get("content-type") || "",
+  };
 }
 
-async function capture(control) {
-  const tile = findTile(control);
-  const img = tile?.querySelector("img");
-  if (!img) {
-    toast("Couldn't find the image for that favorite.", false);
-    return;
-  }
-  const project = readProject();
-  if (!project) {
-    toast("Couldn't read the Flow project name.", false);
-    return;
-  }
-  if (!/^kanu\b/i.test(project)) return;
+function delay(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
 
-  const imageUrl = largestSrc(img);
-  const id = mediaId(tile, imageUrl);
-  const dedupeKey = id || imageUrl;
-  if (recent.get(dedupeKey) && Date.now() - recent.get(dedupeKey) < 8000) return;
+async function confirmFavorite(button) {
+  await delay(config.confirmMs);
+  if (!button.isConnected) {
+    log("favorite button left the DOM after click (virtual scroll); continuing");
+    return true;
+  }
+  const label = button.getAttribute("aria-label") || "";
+  if (config.isUnfavoriteLabel(label)) return true;
+  if (config.isFavoriteLabel(label)) {
+    log("favorite click did not stick; label still Favorite");
+    return false;
+  }
+  log("unexpected label after favorite click:", label, "continuing");
+  return true;
+}
+
+async function capture(button) {
+  const project = readProject();
+  log("project from document.title:", document.title, "->", project);
+
+  if (!projectApi.isKanuProject(project)) {
+    toast("Not a Kanu project — skipped", "skip");
+    return;
+  }
+
+  const snapshot = resolveMedia(button);
+  log("resolved media", snapshot.source, snapshot.id || "(no id)", snapshot.url?.slice(0, 120));
+
+  if (!(await confirmFavorite(button))) return;
+
+  if (!snapshot.url) {
+    toast("Couldn't find the image for that favorite.", "error");
+    return;
+  }
+
+  const dedupeKey = snapshot.id || snapshot.url;
+  if (recent.get(dedupeKey) && Date.now() - recent.get(dedupeKey) < 8000) {
+    log("ignoring duplicate click", dedupeKey);
+    return;
+  }
   recent.set(dedupeKey, Date.now());
+
+  toast("Saving to Kanu gallery…", "info");
 
   let downloaded;
   try {
-    downloaded = await bytesFrom(imageUrl);
-  } catch {
-    toast("Couldn't download that Flow image.", false);
+    downloaded = await bytesFrom(snapshot.url);
+  } catch (error) {
+    log("image fetch failed", error);
+    toast("Couldn't download that Flow image.", "error");
     return;
   }
-  if (downloaded.buffer.byteLength < 5000) {
-    toast("That image looked too small to be a mockup.", false);
+  if (!downloaded.buffer.byteLength) {
+    toast("That image file was empty.", "error");
     return;
   }
 
-  const result = await chrome.runtime.sendMessage({
-    type: "kanu:commit",
-    payload: {
-      flowProject: project,
-      prompt: readPrompt(tile),
-      flowMediaId: id,
-      favoritedAt: new Date().toISOString(),
-      mime: downloaded.mime,
-      imageBase64: toBase64(downloaded.buffer),
-    },
-  });
-  if (result?.ok && result.duplicate) toast("Already in the gallery.", true);
-  else if (result?.ok) toast("Saved to the gallery.", true);
-  else toast(result?.error || "Couldn't save that favorite. I'll retry.", false);
+  let result;
+  try {
+    result = await chrome.runtime.sendMessage({
+      type: "kanu:commit",
+      payload: {
+        flowProject: project,
+        prompt: readPrompt(snapshot.tile),
+        flowMediaId: snapshot.id,
+        favoritedAt: new Date().toISOString(),
+        mime: downloaded.mime,
+        imageBase64: toBase64(downloaded.buffer),
+      },
+    });
+  } catch (error) {
+    log("commit message failed", error);
+    toast("Couldn't reach the extension background. Try reloading the extension.", "error");
+    return;
+  }
+
+  if (result?.ok && result.duplicate) toast("Already in the gallery.", "ok");
+  else if (result?.ok) toast("Saved ✓", "ok");
+  else toast(result?.error || "Couldn't save that favorite. I'll retry.", "error");
 }
 
 document.addEventListener(
   "click",
   (event) => {
-    const control = favoriteControl(event.target);
-    if (!control || favoriteOn(control) === true) return;
-    armedUntil = Date.now() + 2000;
-    window.setTimeout(() => {
-      if (favoriteOn(control) === true) void capture(control);
-    }, 150);
+    const button = favoriteButton(event.target);
+    if (!button) return;
+    log("Favorite button clicked");
+    void capture(button);
   },
   true,
 );
 
-const observer = new MutationObserver((mutations) => {
-  if (Date.now() > armedUntil) return;
-  for (const mutation of mutations) {
-    if (!(mutation.target instanceof Element)) continue;
-    const control = favoriteControl(mutation.target);
-    if (!control) continue;
-    if (mutation.attributeName === "aria-pressed" && mutation.oldValue !== "true" && favoriteOn(control) === true) {
-      void capture(control);
-    }
-  }
-});
-
-observer.observe(document.documentElement, {
-  subtree: true,
-  attributes: true,
-  attributeOldValue: true,
-  attributeFilter: ["aria-pressed", "aria-checked", "aria-label", "data-state"],
-});
+log("content script ready on", location.href);

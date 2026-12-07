@@ -30,13 +30,15 @@ This is what copies a favorite from Google Flow into the repo.
 
 The token is a fine-grained personal access token from GitHub. Limit it to `vizion20/kanu-mockups`, and set **Contents** to **Read and write**. It stays in Chrome on this computer. It is not stored in the website.
 
+After the extension files in this repo change, go to `chrome://extensions` and click **Reload** on Kanu Goods Flow favorites.
+
 Then open a Flow project whose name starts with **Kanu**:
 
 - `Kanu – Terraforma`
 - `Kanu – Theme 2`
 - `Kanu – James`
 
-A heart in any other project is ignored. A small note appears when a Kanu favorite is saved, or when something goes wrong. If the upload fails, the extension keeps it and tries again.
+A small note appears on the Flow page when a favorite is saved, when something goes wrong, or when the project name does not start with Kanu. If the upload fails, the extension keeps it and tries again.
 
 The page type comes from the prompt: homepage, then catalog, then product. Anything else is filed as untagged.
 
@@ -58,7 +60,7 @@ mockups/<theme>/<page-type>/<YYYY-MM-DD>-<NN>.json
 manifest.json
 ```
 
-`theme` is `terraforma`, `theme-2`, or `james`. `page-type` is `homepage`, `product`, `catalog`, or `untagged`. The date is UTC. `NN` starts at `01` for that day. The same Flow image is not added twice.
+`theme` is `terraforma`, `theme-2`, `james`, or `other` (a Kanu project that does not match the first three). `page-type` is `homepage`, `product`, `catalog`, or `untagged`. The date is UTC. `NN` starts at `01` for that day. The same Flow image is not added twice.
 
 `manifest.json` is the list the page reads. If you add or delete pictures by hand, rebuild it:
 
@@ -70,4 +72,4 @@ Pictures whose prompt starts with **SAMPLE**, and the word SAMPLE on the picture
 
 ## If a Flow favorite is missed
 
-The signed-in Flow screen could not be checked from here. The extension looks for a control whose label contains “favorite”. Those selectors live in `extension/config.js`. If Flow changes and a click does nothing, that is the file to edit.
+The extension looks for a button whose `aria-label` is exactly **Favorite**, then checks that it changes to **Remove favorite**. Those selectors live in `extension/config.js`. If Flow changes and a click does nothing, that is the file to edit. Reload the unpacked extension after you change it.

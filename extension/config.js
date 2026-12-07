@@ -1,33 +1,32 @@
-// Selectors for the signed-in Google Flow editor (labs.google/fx/tools/flow
-// and flow.google.com). The public marketing page does not include that DOM.
-// If a favorite click is missed after a Flow update, change the selectors here.
+// Selectors for the signed-in Google Flow editor at flow.google.com
+// (labs.google/fx/tools/flow redirects there). If a favorite click is missed
+// after a Flow update, change the selectors here.
 globalThis.KANU_FLOW = {
-  favoriteSelectors: [
-    '[aria-label*="favorite" i]',
-    '[aria-label*="favourite" i]',
-    '[title*="favorite" i]',
-    '[title*="favourite" i]',
-    '[data-testid*="favorite" i]',
-    '[data-testid*="favourite" i]',
-  ],
-  promptSelectors: [
-    '[data-testid*="prompt" i]',
-    '[aria-label*="prompt" i]',
-    "textarea",
-    '[contenteditable="true"]',
-  ],
-  projectSelectors: ['[data-testid*="project" i]', "header h1", "h1"],
-  mediaIdAttributes: ["data-media-id", "data-id", "data-asset-id", "data-item-id"],
-  mediaIdParams: ["mediaId", "media", "artifactId", "assetId", "id"],
-  fullResUrl(url) {
+  // Exact aria-label, compared case-insensitively in content.js.
+  favoriteButtonSelector: "button[aria-label]",
+  isFavoriteLabel(label) {
+    return /^favorite$/i.test(String(label || "").trim());
+  },
+  isUnfavoriteLabel(label) {
+    return /^remove favorite$/i.test(String(label || "").trim());
+  },
+  confirmMs: 500,
+  tileSelectors: "flow-image-tile, flow-grid-tile-container, flow-tile-container",
+  tileImageSelector: "img[data-media-id], img.image",
+  detailImageSelector: "img.read-only-image",
+  detailClickableSelector: "img.image.clickable[data-media-id], img.image.clickable, img.image[data-media-id]",
+  mediaIdAttribute: "data-media-id",
+  promptTextSelector: "flow-expandable-prompt .prompt-text .text-part",
+  filmstripPromptSelector:
+    "flow-filmstrip button[aria-label], [class*='filmstrip'] button[aria-label], [role='listbox'] button[aria-label]",
+  headerTitleSelector:
+    ".header-title-heading, [header-title-heading], h1.header-title-heading, [class*='header-title-heading']",
+  editIdFromUrl(href) {
     try {
-      const parsed = new URL(url, location.href);
-      parsed.pathname = parsed.pathname.replace(/=s\d+(?:-[a-z0-9-]+)?$/i, "=s0");
-      parsed.searchParams.delete("w");
-      parsed.searchParams.delete("h");
-      return parsed.href;
+      const match = new URL(href, location.href).pathname.match(/\/project\/[^/]+\/edit\/([^/]+)\/?$/);
+      return match ? match[1] : "";
     } catch {
-      return url;
+      return "";
     }
   },
 };
