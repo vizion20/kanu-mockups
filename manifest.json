@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/fit-guide/2026-12-07-06.webp",
+      "theme": "vanguard-outdoors",
+      "pageType": "fit-guide",
+      "prompt": "Designing camping gear fit guide",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:34:14.436Z",
+      "flowMediaId": "419db1da-d534-4733-b95f-28946a24b038",
+      "contentHash": "f24d71c5ff9ccbb3983e32e0bf4816abe71f9f2f1b6eb9884fe9b37b3b07aef1"
+    },
+    {
       "path": "mockups/vanguard-outdoors/fit-guide/2026-12-07-05.webp",
       "theme": "vanguard-outdoors",
       "pageType": "fit-guide",
