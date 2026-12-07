@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/untagged/2026-12-07-01.webp",
+      "theme": "vanguard-outdoors",
+      "pageType": "untagged",
+      "prompt": "Designing outdoor gear brand jou…",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:43:41.127Z",
+      "flowMediaId": "ef79851d-a6cf-470c-981f-4bdaa98623c2",
+      "contentHash": "c0d28b4f31b01b5df537e8a03879de4a78480d2025da19585d4498ef59d9d202"
+    },
+    {
       "path": "mockups/vanguard-outdoors/journal/2026-12-07-01.webp",
       "theme": "vanguard-outdoors",
       "pageType": "journal",
