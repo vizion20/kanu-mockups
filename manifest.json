@@ -21,6 +21,16 @@
       "contentHash": "90ae978f1a67cc028ed9492ed3a14874a1092a4ade393e41daf4a1f92da47c0d"
     },
     {
+      "path": "mockups/vanguard-outdoors/product/2026-12-07-06.jpg",
+      "theme": "vanguard-outdoors",
+      "pageType": "product",
+      "prompt": "[page:product] A desktop product detail page for this brand, split into 3 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T20:28:35.941Z",
+      "flowMediaId": "7c46859b-11a6-4279-8854-4f4713c0802c",
+      "contentHash": "b2db41144fcc141ab719576300a029aea17b29c0c461c04087a6d28207891a44"
+    },
+    {
       "path": "mockups/vertice/product/2026-12-07-02.jpg",
       "theme": "vertice",
       "pageType": "product",
