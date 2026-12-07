@@ -45,6 +45,7 @@
 
   async function github(token, apiPath, init = {}) {
     return fetch(`https://api.github.com${apiPath}`, {
+      cache: "no-store",
       ...init,
       headers: {
         Accept: "application/vnd.github+json",
@@ -68,7 +69,7 @@
   }
 
   async function getContents(token, repo, filePath) {
-    const response = await github(token, `/repos/${repo}/contents/${encodePath(filePath)}?ref=${BRANCH}`);
+    const response = await github(token, `/repos/${repo}/contents/${encodePath(filePath)}?ref=${BRANCH}&t=${Date.now()}`);
     if (response.status === 404) return null;
     if (!response.ok) await fail(response, "Could not read GitHub.");
     const data = await response.json();
@@ -209,7 +210,7 @@
       contentHash,
     };
 
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    for (let attempt = 0; attempt < 8; attempt += 1) {
       manifestFile = await getContents(trimmedToken, trimmedRepo, "manifest.json");
       mockups = parseManifest(manifestFile?.text || "");
       if (!mockups.some((row) => row.path === imagePath)) mockups.push(entry);
@@ -225,7 +226,10 @@
         );
         return { ok: true, duplicate: false, path: imagePath, sidecarPath, theme, pageType, contentHash };
       } catch (error) {
-        if ((error.status === 409 || error.status === 422) && attempt < 4) continue;
+        if ((error.status === 409 || error.status === 422) && attempt < 7) {
+          await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1) + Math.random() * 400));
+          continue;
+        }
         throw error;
       }
     }
