@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/journal/2026-12-07-05.webp",
+      "theme": "terra-forma",
+      "pageType": "journal",
+      "prompt": "Designing RV outdoor gear journal",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:48:33.795Z",
+      "flowMediaId": "58958cf3-234e-45ce-a524-5691558bd595",
+      "contentHash": "d510e1759f52edd34b6cf30dfbc08ec7e2766bee3f21fc9bde0a9dd0a7d31192"
+    },
+    {
       "path": "mockups/vanguard-outdoors/journal/2026-12-07-03.webp",
       "theme": "vanguard-outdoors",
       "pageType": "journal",
