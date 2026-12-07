@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/fit-guide/2026-12-07-04.webp",
+      "theme": "vertice",
+      "pageType": "fit-guide",
+      "prompt": "Designing RV fit guide page",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:31:44.071Z",
+      "flowMediaId": "bddf1d9a-f60c-4aed-b6f1-8840106a8dda",
+      "contentHash": "0c26deb2b98fb011737e0f7aee588a99ae90cbf13afdcff12c0b1f0f1da7d6d5"
+    },
+    {
       "path": "mockups/terra-forma/fit-guide/2026-12-07-04.webp",
       "theme": "terra-forma",
       "pageType": "fit-guide",
