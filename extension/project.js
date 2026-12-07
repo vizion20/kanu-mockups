@@ -16,10 +16,10 @@
     if (!isKanuProject(name)) return null;
     const normalized = String(name)
       .toLowerCase()
-      .replace(/[-–—\s]+/g, "");
-    if (normalized.includes("terraforma")) return "terraforma";
-    if (normalized.includes("theme2")) return "theme-2";
-    if (normalized.includes("james")) return "james";
+      .replace(/[-–—_\s]+/g, "");
+    if (normalized.includes("vanguard")) return "vanguard-outdoors";
+    if (normalized.includes("vertice")) return "vertice";
+    if (normalized.includes("terraforma")) return "terra-forma";
     return "other";
   }
 

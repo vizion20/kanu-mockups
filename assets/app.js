@@ -1,4 +1,4 @@
-const THEME_LABELS = { terraforma: "Terraforma", "theme-2": "Theme 2", james: "James", other: "Other" };
+const THEME_LABELS = { "vanguard-outdoors": "Vanguard Outdoors", vertice: "Vertice", "terra-forma": "Terra Forma", other: "Other" };
 const TYPE_LABELS = {
   homepage: "Homepage",
   collection: "Shop / Collection",
@@ -20,7 +20,7 @@ const HEARTS_KEY = "kanu-hearts";
 
 const state = {
   mockups: [],
-  theme: "terraforma",
+  theme: "vanguard-outdoors",
   type: "all",
   heartedOnly: false,
   hearts: new Set(),

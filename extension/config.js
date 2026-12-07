@@ -1,3 +1,8 @@
+// Theme mapping lives in project.js. A Flow project name must start with
+// "Kanu". After lowercasing and stripping spaces, dashes, and underscores,
+// "vanguard" maps to vanguard-outdoors, "vertice" to vertice, and
+// "terraforma" (including "Terra Forma") to terra-forma. Other Kanu
+// projects are saved under "other".
 // Selectors for the signed-in Google Flow editor at flow.google.com
 // (labs.google/fx/tools/flow redirects there). If a favorite click is missed
 // after a Flow update, change the selectors here.

@@ -8,24 +8,28 @@ function check(title, expectedName, expectedKanu, expectedTheme) {
   assert.equal(themeFromProject(name), expectedTheme, `theme for ${JSON.stringify(name)}`);
 }
 
-check("Google Flow - Kanu – Terraforma", "Kanu – Terraforma", true, "terraforma");
-check("Google Flow - Kanu – Theme 2", "Kanu – Theme 2", true, "theme-2");
-check("Google Flow - Kanu – James", "Kanu – James", true, "james");
-check("Google Flow — Kanu – Terraforma", "Kanu – Terraforma", true, "terraforma");
-check("Google Flow - Kanu-Terraforma", "Kanu-Terraforma", true, "terraforma");
-check("Google Flow - kanu theme 2", "kanu theme 2", true, "theme-2");
-check("Google Flow - Kanu  Theme   2", "Kanu  Theme   2", true, "theme-2");
-check("Google Flow - KANU – JAMES", "KANU – JAMES", true, "james");
-check("Google Flow - Kanu – New Look", "Kanu – New Look", true, "other");
+check("Google Flow - Kanu Vanguard Outdoors", "Kanu Vanguard Outdoors", true, "vanguard-outdoors");
+check("Google Flow - kanu - vertice", "kanu - vertice", true, "vertice");
+check("Google Flow - Kanu Terra Forma", "Kanu Terra Forma", true, "terra-forma");
+check("Google Flow - kanu terraforma", "kanu terraforma", true, "terra-forma");
+check("Google Flow — Kanu – Terra Forma", "Kanu – Terra Forma", true, "terra-forma");
+check("Google Flow - Kanu Vanguard_Outdoors", "Kanu Vanguard_Outdoors", true, "vanguard-outdoors");
+check("Google Flow - Kanu mockups", "Kanu mockups", true, "other");
 check("Google Flow - Kanu", "Kanu", true, "other");
 check("Google Flow - Outdoor RV Concepts", "Outdoor RV Concepts", false, null);
 check("Google Flow", "Google Flow", false, null);
-check("  Google Flow - Kanu – Terraforma  ", "Kanu – Terraforma", true, "terraforma");
+check("  Google Flow - Kanu Vertice  ", "Kanu Vertice", true, "vertice");
 
-assert.equal(themeFromProject("Kanu – Terraforma"), "terraforma");
-assert.equal(themeFromProject("not kanu terraforma"), null);
+assert.equal(themeFromProject("Kanu Vanguard Outdoors"), "vanguard-outdoors");
+assert.equal(themeFromProject("kanu - vertice"), "vertice");
+assert.equal(themeFromProject("Kanu Terra Forma"), "terra-forma");
+assert.equal(themeFromProject("kanu terraforma"), "terra-forma");
+assert.equal(themeFromProject("Kanu mockups"), "other");
+assert.equal(themeFromProject("Old project"), null);
+assert.equal(themeFromProject("not kanu vanguard"), null);
 assert.equal(isKanuProject("Kanugoods"), false);
 assert.equal(isKanuProject("Kanu Goods"), true);
+assert.equal(themeFromProject("Kanu Goods"), "other");
 
 
 assert.equal(inferPageType('A homepage hero [page:fit-guide]'), "fit-guide");
