@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/about/2026-12-07-06.jpg",
+      "theme": "vanguard-outdoors",
+      "pageType": "about",
+      "prompt": "[page:about] A desktop about page for this brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:13:24.441Z",
+      "flowMediaId": "2f332c55-0243-4ab1-8c05-5cf0095a6c7b",
+      "contentHash": "18d31544645bb5ca9d499db950e5ecbabee48132e57de282dd7b987822a83fff"
+    },
+    {
       "path": "mockups/vertice/about/2026-12-07-05.jpg",
       "theme": "vertice",
       "pageType": "about",
