@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/other/product/2026-12-07-01.jpg",
+      "theme": "other",
+      "pageType": "product",
+      "prompt": "create me a product detail page as if the product detail page belonged to this brand",
+      "flowProject": "kanu mockups",
+      "favoritedAt": "2026-12-07T18:22:42.000Z",
+      "flowMediaId": "ed6b478f-10f7-424f-b214-959b53e7f431",
+      "contentHash": "67c34c7901991248ef4e51bd5e34ce4c10752e3ec8c81a55e5ea1d700ed90851"
+    },
+    {
       "path": "mockups/james/untagged/2026-12-06-02.png",
       "theme": "james",
       "pageType": "untagged",
