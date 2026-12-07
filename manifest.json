@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/fit-guide/2026-12-07-02.webp",
+      "theme": "vertice",
+      "pageType": "fit-guide",
+      "prompt": "Desktop fit guide page design",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:27:05.403Z",
+      "flowMediaId": "df4b54df-2252-4160-957d-d33de017e81d",
+      "contentHash": "b30d1eced8d98a43fdcda71b0a71e726142f67bd342a75ff3abe19835e2cc764"
+    },
+    {
       "path": "mockups/vanguard-outdoors/fit-guide/2026-12-07-01.jpg",
       "theme": "vanguard-outdoors",
       "pageType": "fit-guide",
