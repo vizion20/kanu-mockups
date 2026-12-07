@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/contact/2026-12-07-02.webp",
+      "theme": "vertice",
+      "pageType": "contact",
+      "prompt": "Desktop contact page design",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:59:28.329Z",
+      "flowMediaId": "295a27fb-e3dc-4e2f-a770-439bad07d604",
+      "contentHash": "614151902d8573bf411e524319fb2426732ce1efeae1bd083fd18a7815c060dc"
+    },
+    {
       "path": "mockups/vertice/contact/2026-12-07-01.webp",
       "theme": "vertice",
       "pageType": "contact",
