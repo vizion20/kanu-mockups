@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/contact/2026-12-07-02.webp",
+      "theme": "vanguard-outdoors",
+      "pageType": "contact",
+      "prompt": "Design contact page for brand",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:59:46.424Z",
+      "flowMediaId": "9e210895-4737-4d27-97e7-9ae3441798ec",
+      "contentHash": "6bfd9aaf9af0ef5dd84f701db7a062223e547ef8b6a41f1da6ad9798171dd976"
+    },
+    {
       "path": "mockups/vanguard-outdoors/contact/2026-12-07-01.webp",
       "theme": "vanguard-outdoors",
       "pageType": "contact",
