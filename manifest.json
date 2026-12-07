@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/journal/2026-12-07-04.webp",
+      "theme": "vertice",
+      "pageType": "journal",
+      "prompt": "Designing desktop journal pages",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:49:05.958Z",
+      "flowMediaId": "219d0523-9d2d-4e25-9372-22044b1e3295",
+      "contentHash": "6235743c560dfe593c0e99be5e58564c8953612cfa84319d98b2aa93eda8b6a1"
+    },
+    {
       "path": "mockups/terra-forma/journal/2026-12-07-05.webp",
       "theme": "terra-forma",
       "pageType": "journal",
