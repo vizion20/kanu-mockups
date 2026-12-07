@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/fit-guide/2026-12-07-03.webp",
+      "theme": "vertice",
+      "pageType": "fit-guide",
+      "prompt": "Designing desktop fit guide page",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:29:24.467Z",
+      "flowMediaId": "a54f6b01-f6f4-45ff-ba91-120ea754d5b4",
+      "contentHash": "7802d1e7bb1f2745fb06120f56209e4891dfec52794164469d940c7c1489b72d"
+    },
+    {
       "path": "mockups/terra-forma/fit-guide/2026-12-07-02.webp",
       "theme": "terra-forma",
       "pageType": "fit-guide",
