@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/contact/2026-12-07-01.webp",
+      "theme": "vertice",
+      "pageType": "contact",
+      "prompt": "Desktop contact page design",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:59:20.097Z",
+      "flowMediaId": "7baa9b63-1e59-49db-ae61-48aa8769c161",
+      "contentHash": "50cd1d3fac6a6bc078efdb86b5560ed7ace841392be0b6ed28060d2b836c2653"
+    },
+    {
       "path": "mockups/vanguard-outdoors/journal/2026-12-07-04.webp",
       "theme": "vanguard-outdoors",
       "pageType": "journal",
