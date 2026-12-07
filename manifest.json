@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/fit-guide/2026-12-07-06.webp",
+      "theme": "terra-forma",
+      "pageType": "fit-guide",
+      "prompt": "Design desktop fit guide page",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:37:51.243Z",
+      "flowMediaId": "3a0f29c9-a98d-43af-9ecb-4b92c71a6085",
+      "contentHash": "dc50736cacb7d3a67aaf6e7c7df44fa8cfb80076f4c3428aa109a38d45861fb2"
+    },
+    {
       "path": "mockups/terra-forma/fit-guide/2026-12-07-05.webp",
       "theme": "terra-forma",
       "pageType": "fit-guide",
