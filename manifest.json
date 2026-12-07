@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/untagged/2026-12-07-01.webp",
+      "theme": "terra-forma",
+      "pageType": "untagged",
+      "prompt": "Designing outdoor gear brand jou…",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:45:16.278Z",
+      "flowMediaId": "20c66126-1e16-4f6f-ab00-05e24270b5d1",
+      "contentHash": "aa062b8ffbf600d213c0e8455b3468180f11d06ee7eeb97389de62cdc25199b7"
+    },
+    {
       "path": "mockups/vertice/journal/2026-12-07-03.webp",
       "theme": "vertice",
       "pageType": "journal",
