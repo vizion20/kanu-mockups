@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/collection/2026-12-07-01.jpg",
+      "theme": "vertice",
+      "pageType": "collection",
+      "prompt": "[page:collection] A desktop shop/collection page for this brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T20:45:41.316Z",
+      "flowMediaId": "79dac06b-984c-4e94-94af-12f56ee15aa2",
+      "contentHash": "98bb8fd5a9903c77cefef3bafcd91105820ebdf13b893ba1b42706afba44decd"
+    },
+    {
       "path": "mockups/vanguard-outdoors/collection/2026-12-07-04.jpg",
       "theme": "vanguard-outdoors",
       "pageType": "collection",
