@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/about/2026-12-07-05.jpg",
+      "theme": "vertice",
+      "pageType": "about",
+      "prompt": "[page:about] A desktop about page for this brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:13:01.256Z",
+      "flowMediaId": "5660594c-5cc2-4e16-bced-1d922d32212f",
+      "contentHash": "2cf74430b5bf7c73d035200415fb767bf1d53c72f0168d840809c55fc9501af9"
+    },
+    {
       "path": "mockups/terra-forma/about/2026-12-07-04.jpg",
       "theme": "terra-forma",
       "pageType": "about",
