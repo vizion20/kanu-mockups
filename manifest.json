@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/collection/2026-12-07-03.jpg",
+      "theme": "vertice",
+      "pageType": "collection",
+      "prompt": "[page:collection] A desktop shop/collection page for this brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T20:52:40.826Z",
+      "flowMediaId": "8056f28d-5782-4aa7-9b1c-560474c29493",
+      "contentHash": "38fa1a7133c704002b6aad42be927a6693cc4cd7b887ba6643f17f5980497030"
+    },
+    {
       "path": "mockups/terra-forma/product/2026-12-07-02.jpg",
       "theme": "terra-forma",
       "pageType": "product",
