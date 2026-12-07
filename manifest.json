@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/about/2026-12-07-05.jpg",
+      "theme": "terra-forma",
+      "pageType": "about",
+      "prompt": "[page:about] A desktop about page for this brand, split into 2 parts. Match the reference's logo, typography, and colors.",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:14:03.254Z",
+      "flowMediaId": "71311a42-a2c8-4739-8dd3-60bcc5abf663",
+      "contentHash": "d2297360f6687255d83394cb7b5297907e76d79a1d1b84e522e94d281acf9858"
+    },
+    {
       "path": "mockups/vanguard-outdoors/about/2026-12-07-06.jpg",
       "theme": "vanguard-outdoors",
       "pageType": "about",
