@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vanguard-outdoors/journal/2026-12-07-03.webp",
+      "theme": "vanguard-outdoors",
+      "pageType": "journal",
+      "prompt": "Designing camping gear blog pages",
+      "flowProject": "kanu vanguard outdoors",
+      "favoritedAt": "2026-12-07T21:46:06.049Z",
+      "flowMediaId": "ff18b5f5-2f7f-410b-ba26-c90d3b976f9a",
+      "contentHash": "a967e5c760aa1a61c6c7afa90bf461fe044267177f480bd0e6222ac7a98d1e23"
+    },
+    {
       "path": "mockups/vanguard-outdoors/journal/2026-12-07-02.webp",
       "theme": "vanguard-outdoors",
       "pageType": "journal",
