@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/journal/2026-12-07-04.webp",
+      "theme": "terra-forma",
+      "pageType": "journal",
+      "prompt": "Designing outdoor gear blog pages",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:45:34.619Z",
+      "flowMediaId": "335f7f0a-fc58-4613-a9a8-bfbe84bd0e8e",
+      "contentHash": "f98cdc99efa0f9679a7d594d3dadf92ecb5701d216439569f6fce0c0ad55a278"
+    },
+    {
       "path": "mockups/terra-forma/untagged/2026-12-07-01.webp",
       "theme": "terra-forma",
       "pageType": "untagged",
