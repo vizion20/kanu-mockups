@@ -1,4 +1,4 @@
-const THEME_LABELS = { terraforma: "Terraforma", "theme-2": "Theme 2", james: "James" };
+const THEME_LABELS = { terraforma: "Terraforma", "theme-2": "Theme 2", james: "James", other: "Other" };
 const TYPE_LABELS = {
   homepage: "Homepage",
   collection: "Shop / Collection",
