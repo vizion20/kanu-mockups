@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/vertice/journal/2026-12-07-03.webp",
+      "theme": "vertice",
+      "pageType": "journal",
+      "prompt": "Designing brand journal desktop …",
+      "flowProject": "kanu vertice",
+      "favoritedAt": "2026-12-07T21:44:34.666Z",
+      "flowMediaId": "6df4af08-b080-4487-a9ce-f847cf72930c",
+      "contentHash": "8ac651793728b094d8f15fa91642d61012379a46898629059742000f93ff8c86"
+    },
+    {
       "path": "mockups/vertice/journal/2026-12-07-02.webp",
       "theme": "vertice",
       "pageType": "journal",
