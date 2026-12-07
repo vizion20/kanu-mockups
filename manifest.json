@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/other/untagged/2026-12-07-01.png",
+      "theme": "other",
+      "pageType": "untagged",
+      "prompt": "SAMPLE extension commit self-test. Delete this placeholder.",
+      "flowProject": "Kanu – New Look",
+      "favoritedAt": "2026-12-07T17:59:27.996Z",
+      "flowMediaId": "kanu-extension-selftest",
+      "contentHash": "5e3d382db4dd83d59aa5742793ad6b7903409e865c83bcbc54835049f043bc15"
+    },
+    {
       "path": "mockups/james/untagged/2026-12-06-02.png",
       "theme": "james",
       "pageType": "untagged",
