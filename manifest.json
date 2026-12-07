@@ -1,6 +1,16 @@
 {
   "mockups": [
     {
+      "path": "mockups/terra-forma/journal/2026-12-07-06.webp",
+      "theme": "terra-forma",
+      "pageType": "journal",
+      "prompt": "Designing outdoor brand journal …",
+      "flowProject": "kanu terra forma",
+      "favoritedAt": "2026-12-07T21:49:28.798Z",
+      "flowMediaId": "f4e30b45-04ee-4ebc-b8a7-02d838c8660f",
+      "contentHash": "9e99eba1c3627769b777b22e2ce6c00e1b685ff5f624252409218eb5256cc177"
+    },
+    {
       "path": "mockups/vanguard-outdoors/untagged/2026-12-07-02.webp",
       "theme": "vanguard-outdoors",
       "pageType": "untagged",
