@@ -1,5 +1,21 @@
 const THEME_LABELS = { terraforma: "Terraforma", "theme-2": "Theme 2", james: "James" };
-const TYPE_LABELS = { homepage: "Homepage", product: "Product", catalog: "Catalog", untagged: "Untagged" };
+const TYPE_LABELS = {
+  homepage: "Homepage",
+  collection: "Shop / Collection",
+  product: "Product page",
+  cart: "Cart",
+  checkout: "Checkout",
+  "fit-guide": "Fit guide",
+  about: "About",
+  journal: "Journal",
+  faq: "FAQ",
+  contact: "Contact",
+  search: "Search results",
+  account: "Account / login",
+  "not-found": "404 page",
+  policies: "Policies",
+  untagged: "Untagged",
+};
 const HEARTS_KEY = "kanu-hearts";
 
 const state = {
@@ -35,7 +51,7 @@ function saveHearts() {
 function loadHash() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   const theme = params.get("theme");
-  const type = params.get("type");
+  const type = params.get("type") === "catalog" ? "collection" : params.get("type");
   if (theme && THEME_LABELS[theme]) state.theme = theme;
   if (type === "all" || TYPE_LABELS[type]) state.type = type || "all";
   if (params.get("hearted") === "1") state.heartedOnly = true;
@@ -87,8 +103,17 @@ function render() {
     button.classList.toggle("active", on);
     button.setAttribute("aria-selected", on ? "true" : "false");
   });
+  const inTheme = state.mockups.filter((item) => {
+    if (item.theme !== state.theme) return false;
+    if (state.heartedOnly && !state.hearts.has(item.path)) return false;
+    return true;
+  });
   document.querySelectorAll("[data-type]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.type === state.type);
+    const type = button.dataset.type;
+    button.classList.toggle("active", type === state.type);
+    const empty = type !== "all" && !inTheme.some((item) => item.pageType === type);
+    button.classList.toggle("dimmed", empty);
+    button.setAttribute("aria-disabled", empty ? "true" : "false");
   });
   const hearts = heartedItems();
   heartedButton.classList.toggle("active", state.heartedOnly);

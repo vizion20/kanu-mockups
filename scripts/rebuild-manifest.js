@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const mockupsDir = path.join(root, "mockups");
 const themes = ["terraforma", "theme-2", "james"];
-const pageTypes = ["homepage", "product", "catalog", "untagged"];
+const pageTypes = ["homepage", "collection", "product", "cart", "checkout", "fit-guide", "about", "journal", "faq", "contact", "search", "account", "not-found", "policies", "untagged"];
 const fileName = /^(\d{4}-\d{2}-\d{2})-\d{2,}\.(png|jpg|jpeg|webp)$/i;
 
 function readSidecar(file) {

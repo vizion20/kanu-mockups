@@ -145,6 +145,14 @@ h1 {
 
 .mood-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 
+.mood-pill.dimmed {
+  opacity: 0.4;
+}
+
+.mood-pill.dimmed.active {
+  opacity: 0.72;
+}
+
 .count-note,
 .status {
   margin: 0;

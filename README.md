@@ -40,7 +40,7 @@ Then open a Flow project whose name starts with **Kanu**:
 
 A small note appears on the Flow page when a favorite is saved, when something goes wrong, or when the project name does not start with Kanu. If the upload fails, the extension keeps it and tries again.
 
-The page type comes from the prompt: homepage, then catalog, then product. Anything else is filed as untagged.
+The page type comes from the prompt, in this order: fit guide, journal, about, then checkout, cart, account, 404, search, policies, FAQ, and contact, then product page, shop / collection, and homepage. Anything else is filed as untagged. Put the page name in the prompt (e.g. "homepage", "fit guide"), or use a tag like `[page:fit-guide]`.
 
 ## Look around on your computer
 
@@ -60,7 +60,25 @@ mockups/<theme>/<page-type>/<YYYY-MM-DD>-<NN>.json
 manifest.json
 ```
 
-`theme` is `terraforma`, `theme-2`, `james`, or `other` (a Kanu project that does not match the first three). `page-type` is `homepage`, `product`, `catalog`, or `untagged`. The date is UTC. `NN` starts at `01` for that day. The same Flow image is not added twice.
+`theme` is `terraforma`, `theme-2`, `james`, or `other` (a Kanu project that does not match the first three). `page-type` is one of:
+
+- `homepage` — Homepage
+- `collection` — Shop / Collection
+- `product` — Product page
+- `cart` — Cart
+- `checkout` — Checkout
+- `fit-guide` — Fit guide
+- `about` — About
+- `journal` — Journal
+- `faq` — FAQ
+- `contact` — Contact
+- `search` — Search results
+- `account` — Account / login
+- `not-found` — 404 page
+- `policies` — Policies
+- `untagged` — Untagged
+
+The date is UTC. `NN` starts at `01` for that day. The same Flow image is not added twice.
 
 `manifest.json` is the list the page reads. If you add or delete pictures by hand, rebuild it:
 

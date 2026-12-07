@@ -31,13 +31,13 @@
       "contentHash": "41a52da7be1eccd6227ce1d26e54fbcfa852acc85c90e94a8d26fee2e186b69d"
     },
     {
-      "path": "mockups/theme-2/catalog/2026-12-04-01.png",
+      "path": "mockups/theme-2/collection/2026-12-04-01.png",
       "theme": "theme-2",
-      "pageType": "catalog",
-      "prompt": "SAMPLE — Theme 2 catalog. Four-up grid and lots of space. Delete this placeholder.",
+      "pageType": "collection",
+      "prompt": "SAMPLE — Theme 2 collection. Four-up grid and lots of space. Delete this placeholder.",
       "flowProject": "Kanu – Theme 2",
       "favoritedAt": "2026-12-04T16:00:00.000Z",
-      "flowMediaId": "sample-theme-2-catalog-2026-12-04-01",
+      "flowMediaId": "sample-theme-2-collection-2026-12-04-01",
       "contentHash": "4ab6bc208ed9a6ac67a448f553086245b05430f16ec58c14f81279ca84e32bd1"
     },
     {
@@ -61,13 +61,13 @@
       "contentHash": "79856de41b4833b5fb061b0a4d767a6636c425e808fe927a9b18ef422fcf5242"
     },
     {
-      "path": "mockups/terraforma/catalog/2026-11-28-01.png",
+      "path": "mockups/terraforma/collection/2026-11-28-01.png",
       "theme": "terraforma",
-      "pageType": "catalog",
-      "prompt": "SAMPLE — Terraforma catalog. A quiet product grid. Delete this placeholder.",
+      "pageType": "collection",
+      "prompt": "SAMPLE — Terraforma collection. A quiet product grid. Delete this placeholder.",
       "flowProject": "Kanu – Terraforma",
       "favoritedAt": "2026-11-28T16:00:00.000Z",
-      "flowMediaId": "sample-terraforma-catalog-2026-11-28-01",
+      "flowMediaId": "sample-terraforma-collection-2026-11-28-01",
       "contentHash": "94441c8ce75cd5626e8a4de4414260c64f6bd68eb60477ccdc37bda7e7bf3fbf"
     },
     {

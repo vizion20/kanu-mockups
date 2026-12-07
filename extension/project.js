@@ -23,11 +23,59 @@
     return "other";
   }
 
+  const PAGE_TYPE_SLUGS = [
+    "homepage",
+    "collection",
+    "product",
+    "cart",
+    "checkout",
+    "fit-guide",
+    "about",
+    "journal",
+    "faq",
+    "contact",
+    "search",
+    "account",
+    "not-found",
+    "policies",
+    "untagged",
+  ];
+  const PAGE_TYPE_ALIASES = { catalog: "collection" };
+  const PAGE_TYPE_KEYWORDS = [
+    ["fit-guide", ["fit guide", "sizing", "size guide", "measure", "measurement"]],
+    ["journal", ["journal", "blog", "article"]],
+    ["about", ["about", "our story", "brand story"]],
+    ["checkout", ["checkout", "payment page"]],
+    ["cart", ["cart", "shopping bag"]],
+    ["account", ["account", "login", "sign in", "order history"]],
+    ["not-found", ["404", "not found", "error page"]],
+    ["search", ["search results", "search page"]],
+    ["policies", ["policy", "policies", "shipping and returns", "terms", "privacy"]],
+    ["faq", ["faq", "questions"]],
+    ["contact", ["contact"]],
+    ["product", ["product page", "pdp", "product detail"]],
+    ["collection", ["collection", "catalog", "shop all", "category", "product grid"]],
+    ["homepage", ["homepage", "home page", "landing"]],
+  ];
+
+  function keywordMatches(text, keyword) {
+    if (keyword.includes(" ")) return text.includes(keyword);
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`\\b${escaped}\\b`, "i").test(text);
+  }
+
   function inferPageType(prompt) {
-    const text = String(prompt || "").toLowerCase();
-    if (/\bhome\s*page\b|\bhomepage\b|\blanding page\b/.test(text)) return "homepage";
-    if (/\bcatalog\b|\bcollection\b|\bcategory page\b|\bshop all\b|\bproduct grid\b/.test(text)) return "catalog";
-    if (/\bproduct page\b|\bpdp\b|\bbuy box\b|\badd to (cart|bag)\b|\bproduct\b/.test(text)) return "product";
+    const raw = String(prompt || "");
+    const tag = raw.match(/\[page:\s*([a-z0-9-]+)\]/i);
+    if (tag) {
+      const slug = tag[1].toLowerCase();
+      if (PAGE_TYPE_ALIASES[slug]) return PAGE_TYPE_ALIASES[slug];
+      if (PAGE_TYPE_SLUGS.includes(slug)) return slug;
+    }
+    const text = raw.toLowerCase();
+    for (const [slug, keywords] of PAGE_TYPE_KEYWORDS) {
+      if (keywords.some((keyword) => keywordMatches(text, keyword))) return slug;
+    }
     return "untagged";
   }
 
